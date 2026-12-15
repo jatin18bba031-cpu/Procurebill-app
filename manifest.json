@@ -1,0 +1,42 @@
+{
+  "name": "ProcureBill — Vendor Procurement & Client Billing",
+  "short_name": "ProcureBill",
+  "description": "Vendor Procurement, Material Delivery Tracking, Rate-Free Challans, Delivered-Only Invoicing & Profitability KPIs.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6fa",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "KPI Dashboard",
+      "short_name": "Dashboard",
+      "url": "./index.html#dashboard"
+    },
+    {
+      "name": "Delivery Tracking",
+      "short_name": "Deliveries",
+      "url": "./index.html#deliveries"
+    },
+    {
+      "name": "Invoices",
+      "short_name": "Invoices",
+      "url": "./index.html#invoices"
+    }
+  ]
+}

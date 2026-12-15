@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ProcureBill" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>ProcureBill — Vendor Procurement &amp; Client Billing</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" id="appFavicon" type="image/svg+xml" href="./icon-192.svg" />
+  <link rel="apple-touch-icon" id="appAppleIcon" href="./icon-192.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Login Access Gate -->
+  <div class="login-gate" id="loginGate">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-logo brand-logo-lg" id="loginBrandLogo">PB</div>
+        <div>
+          <h1 id="loginBrandTitle">ProcureBill</h1>
+          <p id="loginBrandSub">Vendor Procurement &amp; Client Billing</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-field">
+          <label>Username</label>
+          <input type="text" id="loginUser" required autocomplete="username" placeholder="Enter username (e.g. admin)" />
+        </div>
+        <div class="form-field">
+          <label>Password</label>
+          <input type="password" id="loginPass" required autocomplete="current-password" placeholder="Enter password" />
+        </div>
+        <div id="loginError" class="login-error hidden"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;min-height:42px;font-size:14px;">Sign In</button>
+      </form>
+
+      <div class="role-quick-box">
+        <div class="role-quick-title">Authorized Role Access Only</div>
+        <div style="font-size:11.5px;color:#64748b;line-height:1.45;">Sign in with your assigned Admin, Procurement, Billing, or Dispatch credentials. Contact your system administrator to issue or reset access.</div>
+      </div>
+
+      <div class="login-footer-links">
+        <button type="button" id="loginServerBtn" class="offline-link-pill" style="border:none;cursor:pointer;">🔗 Server &amp; Google Drive Link</button>
+        <a href="./index.html?offline=1" id="loginOfflineLink" class="offline-link-pill">📴 Offline Mode</a>
+        <span class="text-muted" id="loginModeHint" style="font-size:11.5px;">Drive / Excel Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell hidden" id="appShell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" id="sidebarBrandLogo">PB</div>
+        <div style="min-width:0;">
+          <div class="brand-title" id="sidebarBrandTitle">ProcureBill</div>
+          <div class="brand-sub" id="sidebarBrandSub">Desktop + Mobile ERP</div>
+        </div>
+      </div>
+
+      <div class="user-card" id="sidebarUserCard">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div style="min-width:0;flex:1;">
+          <div class="user-name" id="activeUserName">Administrator</div>
+          <div class="user-role" id="activeUserRole">Admin</div>
+        </div>
+        <button class="btn btn-xs btn-outline-light" id="btnChangePassword" title="Change Password">🔑</button>
+        <button class="btn btn-xs btn-outline-light" id="btnLogout" title="Sign Out">Sign Out</button>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span><span>KPI Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="procurement">
+          <span class="nav-icon">📦</span><span>Material Procurement</span>
+        </button>
+        <button class="nav-item" data-view="deliveries">
+          <span class="nav-icon">🚚</span><span>Delivery Tracking</span>
+        </button>
+        <button class="nav-item" data-view="challans">
+          <span class="nav-icon">📄</span><span>Challan Generation</span>
+        </button>
+        <button class="nav-item" data-view="invoices">
+          <span class="nav-icon">🧾</span><span>Invoice Generation</span>
+          <span class="nav-badge" id="readyInvoiceBadge">0</span>
+        </button>
+        <div class="nav-divider" id="navDividerPartners">PARTNERS &amp; ANALYTICS</div>
+        <button class="nav-item" data-view="clients">
+          <span class="nav-icon">🏢</span><span>Clients &amp; History</span>
+        </button>
+        <button class="nav-item" data-view="vendors">
+          <span class="nav-icon">🏭</span><span>Vendors &amp; History</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <span class="nav-icon">📑</span><span>Reporting &amp; Exports</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙️</span><span>Settings, Logo &amp; Users</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="excel-status">
+          <span class="dot-online" id="modeDot"></span>
+          <span id="modeLabel">Excel Tables Connected</span>
+        </div>
+        <div class="excel-path" id="excelPathHint">Procurement_Billing_DB.xlsx</div>
+        <div class="sidebar-actions">
+          <button class="btn btn-sm btn-outline-light" id="btnDownloadExcel" title="Download Excel .xlsx workbook">⬇ Excel</button>
+          <button class="btn btn-sm btn-outline-light" id="btnReloadExcel" title="Reload data">↻ Reload</button>
+        </div>
+        <button class="btn btn-sm btn-primary" id="btnPhoneConnect" style="width:100%;margin-top:6px;">📱 Cloud Drive &amp; APK Link</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand-row">
+            <div class="brand-logo" id="mobileBrandLogo" style="width:30px;height:30px;font-size:11px;border-radius:7px;">PB</div>
+            <span class="mobile-mode-pill" id="mobileModePill">Excel Live</span>
+            <span class="mobile-role-pill" id="mobileRolePill">Admin</span>
+            <button class="btn btn-xs btn-secondary" id="mobileTopLogout" style="margin-left:auto;">Sign Out</button>
+          </div>
+          <div>
+            <h1 id="pageTitle">Profitability &amp; KPI Dashboard</h1>
+            <span class="topbar-subtitle" id="pageSubtitle">Real-time procurement, margins, deliveries &amp; billing synced to Excel tables</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="globalSearch" placeholder="Search PO, material, client, vendor, invoice..." />
+          </div>
+          <button class="btn btn-secondary mobile-only-btn" id="btnToggleFilters">🎛 Filters</button>
+          <button class="btn btn-secondary" id="btnQuickLogo" title="Upload Company Logo for App &amp; PDFs">🖼️ Logo</button>
+          <button class="btn btn-primary" id="btnQuickNewPO">+ New Order</button>
+        </div>
+      </header>
+
+      <!-- Global Filter Bar -->
+      <section class="filter-bar" id="globalFilterBar">
+        <div class="filter-group">
+          <label>Client</label>
+          <select id="fltClient"><option value="">All Clients</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Vendor</label>
+          <select id="fltVendor"><option value="">All Vendors</option></select>
+        </div>
+        <div class="filter-group">
+          <label>Delivery Status</label>
+          <select id="fltStatus"><option value="">All 7 Statuses</option></select>
+        </div>
+        <div class="filter-group">
+          <label>State</label>
+          <select id="fltState"><option value="">All States</option></select>
+        </div>
+        <div class="filter-group">
+          <label>From</label>
+          <input type="date" id="fltFrom" />
+        </div>
+        <div class="filter-group">
+          <label>To</label>
+          <input type="date" id="fltTo" />
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btnClearFilters">Reset Filters</button>
+      </section>
+
+      <!-- Dynamic View Container -->
+      <main class="content" id="viewContainer"></main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav hidden" id="mobileBottomNav">
+    <button class="m-nav-btn active" data-view="dashboard">
+      <span class="m-nav-ico">📊</span><span>KPIs</span>
+    </button>
+    <button class="m-nav-btn" data-view="procurement">
+      <span class="m-nav-ico">📦</span><span>Orders</span>
+    </button>
+    <button class="m-nav-btn" data-view="deliveries">
+      <span class="m-nav-ico">🚚</span><span>Delivery</span>
+    </button>
+    <button class="m-nav-btn" data-view="invoices">
+      <span class="m-nav-ico">🧾</span><span>Billing</span>
+      <span class="m-nav-badge" id="mobileReadyBadge">0</span>
+    </button>
+    <button class="m-nav-btn" id="btnMobileMore">
+      <span class="m-nav-ico">☰</span><span>More</span>
+    </button>
+  </nav>
+
+  <!-- Mobile More Menu Sheet -->
+  <div class="modal-backdrop hidden" id="mobileMoreBackdrop">
+    <div class="mobile-sheet">
+      <div class="modal-header">
+        <h2>All Modules &amp; Phone Tools</h2>
+        <button class="modal-close" id="mobileMoreClose">&times;</button>
+      </div>
+      <div class="mobile-sheet-grid">
+        <button class="sheet-tile" data-view="challans"><span>📄</span><strong>Challans</strong><small>No Rates</small></button>
+        <button class="sheet-tile" data-view="clients"><span>🏢</span><strong>Clients</strong><small>360° History</small></button>
+        <button class="sheet-tile" data-view="vendors"><span>🏭</span><strong>Vendors</strong><small>360° History</small></button>
+        <button class="sheet-tile" data-view="reports"><span>📑</span><strong>Reports</strong><small>Remarks &amp; Sign</small></button>
+        <button class="sheet-tile" data-view="settings"><span>⚙️</span><strong>Settings</strong><small>Logo &amp; Users</small></button>
+        <button class="sheet-tile" id="mobileBtnExcel"><span>⬇</span><strong>Export .xlsx</strong><small>Excel File</small></button>
+        <button class="sheet-tile" id="mobileBtnPhone"><span>📱</span><strong>Offline Link</strong><small>Phone &amp; Backup</small></button>
+        <button class="sheet-tile" id="mobileBtnLogo"><span>🖼️</span><strong>Company Logo</strong><small>PDF &amp; App</small></button>
+        <button class="sheet-tile" id="mobileBtnPass"><span>🔑</span><strong>Password</strong><small>Change Key</small></button>
+        <button class="sheet-tile" id="mobileBtnInstall" style="display:none;"><span>📲</span><strong>Install App</strong><small>Home Screen</small></button>
+        <button class="sheet-tile" id="mobileBtnLogout"><span>🚪</span><strong>Sign Out</strong><small>Switch Role</small></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" id="modalBox">
+      <div class="modal-header">
+        <h2 id="modalTitle">Modal</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Right History Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop">
+    <div class="drawer" id="drawerBox">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawerTitle">History</h2>
+          <div class="drawer-sub" id="drawerSub"></div>
+        </div>
+        <button class="modal-close" id="drawerClose">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="./local-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
